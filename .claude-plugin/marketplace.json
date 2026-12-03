@@ -4,7 +4,7 @@
     "name": "skulitom",
     "url": "https://github.com/skulitom"
   },
-  "description": "Nestbolt for Claude Code: the nestbolt MCP server and the nestbolt skill. Needs nestbolt-mcp on PATH, from the Nestbolt v0.1.0 release archive.",
+  "description": "Nestbolt for Claude Code: the nestbolt MCP server and the nestbolt skill. Needs nestbolt-mcp on PATH, from the Nestbolt v0.2.0 release archive.",
   "plugins": [
     {
       "name": "nestbolt",
