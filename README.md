@@ -10,8 +10,8 @@ to use it, and eval cases in `evals/`. Nestbolt itself, its source and its bench
 
 ## Install
 
-1. Download the Nestbolt v0.1.0 release archive for your system (Windows x64, Linux x64 or macOS Apple silicon) from
-   [the release page](https://github.com/skulitom/Nestbolt/releases/tag/v0.1.0). Check it against `SHA256SUMS`, then
+1. Download the Nestbolt v0.2.0 release archive for your system (Windows x64, Linux x64 or macOS Apple silicon) from
+   [the release page](https://github.com/skulitom/Nestbolt/releases/tag/v0.2.0). Check it against `SHA256SUMS`, then
    put `nestbolt-mcp` on your PATH.
 2. In a terminal:
 
@@ -39,8 +39,8 @@ edge and 4 mm between parts, and save the DXF for the plate."
 - **What it sends:** nothing. Nestbolt has no account, no API key, no telemetry and no network access; nothing is
   uploaded.
 - **What it may fetch:** the plugin itself downloads nothing. If `nestbolt-mcp` isn't installed, the skill tells
-  Claude to offer, with your agreement, to download the v0.1.0 archive for your system from
-  [Nestbolt's GitHub release](https://github.com/skulitom/Nestbolt/releases/tag/v0.1.0), check it against that
+  Claude to offer, with your agreement, to download the v0.2.0 archive for your system from
+  [Nestbolt's GitHub release](https://github.com/skulitom/Nestbolt/releases/tag/v0.2.0), check it against that
   release's `SHA256SUMS`, and put `nestbolt-mcp` in a folder on your PATH.
 - **Eval cases:** `evals/` holds test cases with mocked replies for `claude plugin eval`. Claude Code never loads them
   when you use the plugin.
