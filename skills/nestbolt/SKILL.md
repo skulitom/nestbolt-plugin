@@ -2,7 +2,7 @@
 name: nestbolt
 description: "Nest parts on sheets for laser cutting, CNC routing, plasma, waterjet, fabric or leather: fit SVG or DXF part outlines onto fixed stock sheets with spacing and margins so the job uses the least material, check the layout and save per-sheet SVG/DXF cut files. Use when someone asks to nest parts, fit parts on a sheet or plate, cut down material waste, or work out how many sheets a job needs. Free, local, no account, nothing uploaded."
 license: MIT
-compatibility: "Needs the nestbolt-mcp executable on PATH, from the Nestbolt v0.4.0 release (Windows x64, Linux x64, macOS Apple silicon)."
+compatibility: "Needs the nestbolt-mcp executable on PATH, from the Nestbolt v0.5.0 release (Windows x64, Linux x64, macOS Apple silicon)."
 ---
 
 # Nestbolt sheet nesting
@@ -22,10 +22,10 @@ keep the original arcs and curves.
 | What is left of the sheet as a reusable offcut file? | `export_offcut` (rectangular remnants by default, or `exact` ones; pieces under 2,500 mm² or 25 mm are left out unless asked for) |
 | How long is the cut, how many pierces, what does the job cost? | `quote_layout` (speed in mm per minute, so 20 mm/s is 1200; without prices it gives lengths, pierces, areas and the offcut) |
 | Write the cut files again as DXF | `export_layout` |
-| Toolpaths, G-code, feeds and speeds, or machine settings | Not Nestbolt: it writes nested SVG or DXF files (or LightBurn projects, a preview feature) for the user's CAM or laser software |
+| Generating tool paths or G-code, feeds and speeds, or machine settings | Not Nestbolt: it writes nested SVG or DXF files (or LightBurn projects, a preview feature) for the user's CAM or laser software. Drawings whose lines are already the tool paths can still be nested: see `tool_paths` below |
 | A guarantee that parts fit the machine or are safe to cut | Not given: Nestbolt gives no machine-safety or fit certification |
 
-LightBurn projects (`.lbrn2`, `.lbrn`) are a preview feature in v0.4.0: it nests one project and writes
+LightBurn projects (`.lbrn2`, `.lbrn`) are a preview feature: Nestbolt nests one project and writes
 an editable `.lbrn2` per sheet. Say it is a preview whenever you use or mention it.
 
 ## Workflow
@@ -68,8 +68,16 @@ Nestbolt never overwrites a file: outputs go to new files and new or empty folde
    cut files are. `validate_layout` re-checks a layout file; `export_layout` writes SVG, DXF (or
    LBRN2 for a LightBurn library, a preview feature) into a new folder. `validate_layout` and
    `quote_layout` write no file: save their reply if the user wants it. Without `out_dir`, `nest` makes a new folder
-   under `nestbolt/runs/` and names it in the reply; give `out_dir` when you nest more than once in a row, since
-   the folder name is the second and the seed.
+   under `nestbolt/runs/` and names it in the reply. With v0.4.0 or earlier, give `out_dir` when you nest more than
+   once in a row: there the folder name is only the second and the seed.
+
+From v0.5.0, servers keep each run's library and request beside its `layout.json`: there, give
+`validate_layout` and `quote_layout` just `layout_path`, and `export_layout` and `export_offcut` that and a new `out_dir`. They also take
+`"margins_mm": 5` and `"rotations": [0, 180]`, and `"show_layout": true` in `nest` returns a picture. With
+v0.4.0 or earlier, repeat `library_path` and the exact `request` in those calls and use the long forms above.
+
+Without the MCP tools but with a shell, the `nestbolt` command does the same in one step from v0.5.0:
+`nestbolt nest parts.svg --sheet 600x400 --spacing 2 --quantity 4`, then `nestbolt quote parts-nested`.
 
 The request accepts `"quick_start": true` (off by default): it tries a conservative first layout
 before improving it, and may change material use. The request schema refuses unknown fields. v0.1.0
@@ -83,6 +91,17 @@ some placements, put a layout with just those placements and their sheets in the
 corner after nesting; it cannot be combined with `keep`. Servers before v0.3.0 refuse `keep`,
 `keep_layout_path` and `placement_anchor`.
 
+When the drawn lines already include the kerf (many hobby lasers cut each line where it is drawn),
+set `"common_line": {"tool_paths": true, "search_bonus": true}` in the request and leave out
+`kerf_mm` and `lead_in`: parts may touch, and each shared straight edge is cut once, on the drawn
+line (without `search_bonus`, parts that could share an edge may stay apart). Pass the same request
+to `validate_layout`, `export_layout` and `quote_layout`. Tell the user that shared edges are on the
+COMMON layer and the rest of each outline on CUT, often as open paths: both layers are cut as
+exported, with no kerf compensation. It needs SVG or DXF parts: a LightBurn library is refused, so
+export the cutting outlines from LightBurn as SVG or DXF first. Servers before v0.4.0 refuse
+`tool_paths`. The limits on shared edges are in
+[COMMON_LINES.md](https://github.com/skulitom/Nestbolt/blob/main/docs/COMMON_LINES.md#lines-that-already-include-the-kerf).
+
 `estimate_sheets` is net part area over usable sheet area: a necessary lower bound for planning
 and quotes, never a layout. It also flags parts that fit no sheet in any allowed rotation inside its margins; part and edge spacing aren't counted, so `nest` can still refuse one.
 
@@ -90,12 +109,21 @@ and quotes, never a layout. It also flags parts that fit no sheet in any allowed
 
 The Claude Code plugin registers the `nestbolt` server and this skill, but it doesn't install the
 program. Without `nestbolt-mcp` on PATH, the server fails to start (`/mcp` shows
-`plugin:nestbolt:nestbolt` failed) and no Nestbolt tools appear. With the user's agreement:
+`plugin:nestbolt:nestbolt` failed) and no Nestbolt tools appear. With the user's agreement, run the
+[install script](https://github.com/skulitom/Nestbolt/tree/main/scripts), which checks the download and
+puts both programs in `~/.local/bin`:
+
+- Linux and macOS: `curl -fsSL https://raw.githubusercontent.com/skulitom/Nestbolt/main/scripts/install.sh | sh`
+- Windows PowerShell: `irm https://raw.githubusercontent.com/skulitom/Nestbolt/main/scripts/install.ps1 | iex`
+
+If it says the folder isn't on PATH, show the user what it prints. Then restart Claude Code from a
+new terminal. On Linux the programs need glibc 2.28 or newer (Ubuntu 20.04, Debian 10 and later); on an
+older system the script installs nothing and says so. By hand instead:
 
 1. Download the archive for their computer from the
-   [v0.4.0 release](https://github.com/skulitom/Nestbolt/releases/tag/v0.4.0):
-   `nestbolt-v0.4.0-x86_64-pc-windows-msvc.zip`, `nestbolt-v0.4.0-x86_64-unknown-linux-gnu.tar.gz`
-   or `nestbolt-v0.4.0-aarch64-apple-darwin.tar.gz`, and check it against `SHA256SUMS` from the
+   [v0.5.0 release](https://github.com/skulitom/Nestbolt/releases/tag/v0.5.0):
+   `nestbolt-v0.5.0-x86_64-pc-windows-msvc.zip`, `nestbolt-v0.5.0-x86_64-unknown-linux-gnu.tar.gz`
+   or `nestbolt-v0.5.0-aarch64-apple-darwin.tar.gz`, and check it against `SHA256SUMS` from the
    same release.
 2. Extract `nestbolt-mcp` (`nestbolt-mcp.exe` on Windows) into a folder on the user's PATH.
 3. Restart Claude Code from a new terminal, so the plugin finds it.
