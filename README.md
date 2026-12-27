@@ -10,8 +10,15 @@ to use it, and eval cases in `evals/`. Nestbolt itself, its source and its bench
 
 ## Install
 
-1. Download the Nestbolt v0.5.0 release archive for your system (Windows x64, Linux x64 or macOS Apple silicon) from
-   [the release page](https://github.com/skulitom/Nestbolt/releases/tag/v0.5.0). Check it against `SHA256SUMS`, then
+1. Install Nestbolt's programs (Windows x64, Linux x64 or macOS Apple silicon) with its
+   [install script](https://github.com/skulitom/Nestbolt/tree/main/scripts). It downloads the latest release from
+   GitHub, checks it against that release's `SHA256SUMS`, puts `nestbolt` and `nestbolt-mcp` in `~/.local/bin`, and
+   tells you if that folder isn't on your PATH.
+   - Linux and macOS: `curl -fsSL https://raw.githubusercontent.com/skulitom/Nestbolt/main/scripts/install.sh | sh`
+   - Windows PowerShell: `irm https://raw.githubusercontent.com/skulitom/Nestbolt/main/scripts/install.ps1 | iex`
+
+   By hand instead: download the v0.5.0 archive for your system from
+   [the release page](https://github.com/skulitom/Nestbolt/releases/tag/v0.5.0), check it against `SHA256SUMS`, then
    put `nestbolt-mcp` on your PATH.
 2. In a terminal:
 
