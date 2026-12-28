@@ -10,8 +10,9 @@ analytics or network access, and neither sends your files to the developer or to
   folder (by default under `nestbolt/`), until you delete them.
 - **What it sends:** nothing. What Claude itself sends to Anthropic while it works is covered by Anthropic's own
   privacy policy, not this one.
-- **Optional installs:** if `nestbolt-mcp` is missing, the skill may offer, with your agreement, to download it from
-  Nestbolt's GitHub release; that is a normal download from GitHub.
+- **Optional installs:** if `nestbolt-mcp` is missing, the skill may offer, with your agreement, to run Nestbolt's
+  install script or to download the program from Nestbolt's GitHub release by hand; either way it is a normal download
+  from GitHub.
 
 Questions: open an issue on [skulitom/nestbolt-plugin](https://github.com/skulitom/nestbolt-plugin/issues), or report a
 security problem privately as [SECURITY.md](SECURITY.md) says.
