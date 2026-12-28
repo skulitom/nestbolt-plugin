@@ -49,8 +49,8 @@ edge and 4 mm between parts, and save the DXF for the plate."
   Claude to offer to run Nestbolt's [install script](https://github.com/skulitom/Nestbolt/tree/main/scripts), and to
   run it only if you agree. The script downloads the latest release for your system from GitHub, checks it against
   that release's `SHA256SUMS`, puts `nestbolt` and `nestbolt-mcp` in `~/.local/bin`, and tells you if that folder
-  isn't on your PATH. If you would rather do it by hand, the skill gives the steps for the v0.5.0 archive from
-  [Nestbolt's GitHub release](https://github.com/skulitom/Nestbolt/releases/tag/v0.5.0).
+  isn't on your PATH. If you would rather do it by hand, the skill gives the steps for the v0.6.0 archive from
+  [Nestbolt's GitHub release](https://github.com/skulitom/Nestbolt/releases/tag/v0.6.0).
 - **Eval cases:** `evals/` holds test cases with mocked replies for `claude plugin eval`. Claude Code never loads them
   when you use the plugin.
 
